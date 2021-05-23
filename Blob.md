@@ -3,18 +3,18 @@
 a large object data type in the database can store a large chunk of data such as Video, music, document, etc...
 ### storage methods:
 * Store inside of database(Save Varbinary)
-* Store out of database(Save Path)
-* Store Both in and out of database(FileStream or FileTable)
+* Store out of the database(Save Path)
+* Store Both in and out of the database(FileStream or FileTable)
 ## Basic
 ### How to read a file as binary(OPENROWSET)
-```sql
+```SQL
 SELECT * FROM OPENROWSET
 (
     BULK N'C:\Temp\Test.png', SINGLE_BLOB
 ) AS DATA
 ```
 ### Create a table for store blob in the database
-```sql
+```SQL
 CREATE TABLE Document1
 (
 	ID INT PRIMARY KEY,
@@ -23,7 +23,7 @@ CREATE TABLE Document1
 )# 
 ```
 ### Store a picture in the database with OpenRowSet
-```sql
+```SQL
 INSERT INTO Document(ID,Title,Doc)  
 	SELECT 1,'doc1' ,*
 	FROM OPENROWSET
@@ -32,7 +32,7 @@ INSERT INTO Document(ID,Title,Doc)
 	) as data
 ```
 ### Create a table to store the path of the blob in the database
-```sql
+```SQL
 CREATE TABLE Document2
 (
 	ID INT PRIMARY KEY,
@@ -41,10 +41,11 @@ CREATE TABLE Document2
 )
 ```
 ### Store path of a picture in the database
-```sql
+```SQL
 INSERT INTO Document2(ID,Title,doc) VALUES 
 	(1,'doc1','C:\Temp\test.png')
 ```
+
 ## Intermediate (Use FILESTREAM)
 ### [Enabling FILESTREAM](https://docs.microsoft.com/en-us/sql/relational-databases/blob/enable-and-configure-filestream?view=sql-server-ver15#:~:text=Right%2Dclick%20the%20instance%2C%20and,file%20I%2FO%20streaming%20access.)
 ### Service Level:
@@ -56,8 +57,11 @@ INSERT INTO Document2(ID,Title,doc) VALUES
 1. If you want to read and write FILESTREAM data from Windows, click Enable FILESTREAM for file I/O streaming access. Enter the name of the Windows share in the Windows Share Name box.
 1. If remote clients must access the FILESTREAM data that is stored on this share, select Allow remote clients to have streaming access to FILESTREAM data.
 1. Click Apply.
+
+![Enabling FILESTREAM in SQL Server Configuration Manager.](https://www.softomotive.com/processrobot-docs/en/image/15f91416576481.png)
+
 ### Instance level:
-```sql
+```SQL
 
 SP_CONFIGURE 'show advanced options ',1
 RECONFIGURE
