@@ -57,8 +57,7 @@ INSERT INTO Document2(ID,Title,doc) VALUES
 1. If you want to read and write FILESTREAM data from Windows, click Enable FILESTREAM for file I/O streaming access. Enter the name of the Windows share in the Windows Share Name box.
 1. If remote clients must access the FILESTREAM data that is stored on this share, select Allow remote clients to have streaming access to FILESTREAM data.
 1. Click Apply.
-
-![Enabling FILESTREAM in SQL Server Configuration Manager.](https://www.softomotive.com/processrobot-docs/en/image/15f91416576481.png)
+<img alt="Enabling FILESTREAM in SQL Server Configuration Manager." src="https://darbouy.ir/images/Blog/Database/dbms/blob/EnablingFILESTREAM.png" width="350" height="450">
 
 ### Instance level:
 ```SQL
