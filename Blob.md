@@ -73,6 +73,25 @@ RECONFIGURE
 SP_CONFIGURE 'filestream access level',2  
 RECONFIGURE
 ```
+### Add FileStream When Creating DataBase
+```SQL
+CREATE DATABASE TestDB
+ON PRIMARY 
+(
+	NAME = TestDB,FILENAME = 'C:\Temp\TestDB.mdf'
+),
+FILEGROUP TestDB_FS_FG CONTAINS FILESTREAM
+(
+	NAME = TestDB_FS_FG,FILENAME ='C:\Temp\TestDB_FSG'
+)
+LOG ON 
+(
+	NAME = TestDB_Log,FILENAME = 'C:\Temp\TestDB_Log.ldf'
+)
+GO
+```
+### Add FileStream after Creating DataBase
+
 
 
 
