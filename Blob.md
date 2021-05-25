@@ -82,18 +82,43 @@ ON PRIMARY
 ),
 FILEGROUP TestDB_FS_FG CONTAINS FILESTREAM
 (
-	NAME = TestDB_FS_FG,FILENAME ='C:\Temp\TestDB_FSG'
+	NAME = TestDB_FS_FG,FILENAME ='C:\Temp\TestDB_FS_FG'
 )
 LOG ON 
 (
-	NAME = TestDB_Log,FILENAME = 'C:\Temp\TestDB_Log.ldf'
+        NAME = TestDB_Log,FILENAME = 'C:\Temp\TestDB_Log.ldf'
 )
 GO
 ```
 ### Add FileStream after Creating DataBase
+```SQL
+ALTER DATABASE TestDB ADD 
+	FILEGROUP TestDB_FS_FG  CONTAINS FILESTREAM
+GO
+ALTER DATABASE TestDB ADD FILE
+(
+	NAME = TestDB_FS_FG,FILENAME ='C:\Temp\TestDB_FSG'
+) TO FILEGROUP TestDB_FS_FG
 
-
-
-
+```
+### Note
+You can see Database files
+```SQL
+SELECT * FROM sys.database_files
+```
+You can see Database filegroups
+```SQL
+SELECT * FROM SYS.filegroups
+```
+### Create a table for using Filestream
+```SQL
+CREATE TABLE TestTable
+(
+	FileID  UNIQUEIDENTIFIER NOT NULL ROWGUIDCOL UNIQUE DEFAULT(NEWSEQUENTIALID()),
+	Title	NVARCHAR(255) NOT NULL,
+	Doc	VARBINARY(MAX) FILESTREAM NULL
+)    
+ON [PRIMARY] FILESTREAM_ON TestDB_FS_FG  
+```
 
 
