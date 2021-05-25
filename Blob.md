@@ -123,5 +123,5 @@ ON [PRIMARY] FILESTREAM_ON TestDB_FS_FG
 ### Note
 You can see the Path of files 
 ```SQL
-SELECT FILEID,Title,doc.PathName() FROM TestTable
+SELECT FileID,Title,Doc.PathName() FROM TestTable
 ```
