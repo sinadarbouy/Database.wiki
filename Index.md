@@ -5,7 +5,7 @@
 * If possible don't use the Combination key (Couse in high workload => Last Page Insert Latch Contention)
 * Use Computed Column
 * Ever Increase (less Fragmentation)(Less Fragmentation)
-* Static Column (Less Locking, Locking,fragmentation)
+* Static Column (Less Locking, Locking, fragmentation)
 
 ### How to use
 ```SQL
