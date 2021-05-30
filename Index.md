@@ -5,7 +5,7 @@
 * If possible don't use the Combination key (Couse in high workload => Last Page Insert Latch Contention)
 * Use Computed Column
 * Ever Increase (less Fragmentation)(Less Fragmentation)
-* Static Column (Less Locking, Locking,ragmentation)
+* Static Column (Less Locking, Locking,fragmentation)
 
 ### How to use
 ```SQL
@@ -19,7 +19,7 @@ SELECT
 	next_page_page_id,previous_page_page_id
 FROM sys.dm_db_database_page_allocations
 	(
-		DB_ID('DataBaseName'),OBJECT_ID('TableName'),
+		DB_ID('DatabaseName'),OBJECT_ID('TableName'),
 		NULL,NULL,'DETAILED'
 	)
 
