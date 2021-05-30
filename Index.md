@@ -1,5 +1,16 @@
 ## Clustered Index
-Use B-Tree
+* Use B-Tree
+* Better Use PK (Unique Clustered Index)(Note 4BYTE)
+* If possible don't use GUID
+* If possible don't use the Combination key (Couse in high workload => Last Page Insert Latch Contention)
+* Use Computed Column
+* Ever Increase (less Fragmentation)(Less Fragmentation)
+* Static Column (Less Locking, Locking,ragmentation)
+
+### How to use
+```SQL
+CREATE UNIQUE CLUSTERED INDEX IX_ClusterName ON TableName(ColumnName)
+```
 
 ### Analyse index
 ```SQL
@@ -14,4 +25,12 @@ FROM sys.dm_db_database_page_allocations
 
 sp_HelpIndex 'TableName'
 GO
+```
+Note
+```SQL
+ALTER TABLE Persons ADD CONSTRAINT PK_Person PRIMARY KEY (ID, LastName)
+GO
+ALTER TABLE Persons ADD PRIMARY KEY (ID)
+GO
+ALTER TABLE Persons DROP CONSTRAINT PK_Person
 ```
