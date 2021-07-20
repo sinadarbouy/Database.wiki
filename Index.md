@@ -34,3 +34,11 @@ ALTER TABLE Persons ADD PRIMARY KEY (ID)
 GO
 ALTER TABLE Persons DROP CONSTRAINT PK_Person
 ```
+
+## NonClustered Index
+B-Tree
+Index like The last pages of the book
+You can create NonClusterd Index in three ways
+Normal
+Filtered 
+Cover Index
